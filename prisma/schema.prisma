@@ -1,0 +1,99 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model User {
+  id            String    @id @default(cuid())
+  email         String    @unique
+  name          String?
+  image         String?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  subscription  SubscriptionTier @default(FREE)
+  profiles      ProfileAnalysis[]
+}
+
+model ProfileAnalysis {
+  id            String    @id @default(cuid())
+  userId        String?
+  user          User?     @relation(fields: [userId], references: [id])
+  linkedinUrl   String    @unique
+  status        JobStatus @default(PENDING)
+  
+  // Real Parsed Data
+  fullName      String?
+  headline      String?
+  profileImage  String?
+  about         String?
+  experience    Json?     // Array of experience objects
+  skills        Json?     // Array of skill objects
+  certifications Json?
+  
+  // AI Analyzed Data
+  score         Int?
+  headlineData  Json?     // { original, score, suggestions }
+  aboutData     Json?     // { original, score, rewrite_options }
+  skillsData    Json?     // { matched, missing, gap_analysis }
+  visibility    Json?     // { recruiter_score, ats_discoverability }
+  rawScrapedData Json?    // Securely stored raw data
+  
+  // Visitor Tracking Relation
+  visitors      ProfileVisitor[]
+  analytics     ProfileAnalytics?
+  
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+}
+
+model ProfileVisitor {
+  id            String    @id @default(cuid())
+  profileId     String
+  profile       ProfileAnalysis @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  
+  visitorId     String    // Hash of IP/UserAgent for anonymity
+  isRecruiter   Boolean   @default(false)
+  source        String?   // Direct, Google, LinkedIn, etc.
+  
+  sessionDuration Int?    // in seconds
+  clickedLinks  Json?     // Array of clicked links (e.g., github, portfolio)
+  
+  createdAt     DateTime  @default(now())
+}
+
+model ProfileAnalytics {
+  id            String    @id @default(cuid())
+  profileId     String    @unique
+  profile       ProfileAnalysis @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  
+  totalViews    Int       @default(0)
+  uniqueViews   Int       @default(0)
+  activeNow     Int       @default(0)
+  
+  // Engagement
+  avgSessionDuration Int  @default(0) // seconds
+  engagementScore Int     @default(0) // 0-100
+  
+  // Daily Tracking JSON
+  dailyStats    Json?     // { date: string, views: number, unique: number }[]
+  
+  updatedAt     DateTime  @updatedAt
+}
+
+enum JobStatus {
+  PENDING
+  PROCESSING
+  COMPLETED
+  FAILED
+}
+
+enum SubscriptionTier {
+  FREE
+  PRO
+  ENTERPRISE
+}

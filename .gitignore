@@ -1,0 +1,81 @@
+Runtime ReferenceError
+
+
+
+Sparkles is not defined
+Call Stack
+13
+
+Dashboard
+file:///C:/Users/Sudhanshu%20Jaiswal/OneDrive/Attachments/Desktop/ProfileIQ/.next/dev/static/chunks/OneDrive_Attachments_Desktop_ProfileIQ_src_app_dashboard_page_tsx_0mnlhb-._.js (760:335)
+Object.react_stack_bottom_frame
+file:///C:/Users/Sudhanshu%20Jaiswal/OneDrive/Attachments/Desktop/ProfileIQ/.next/dev/static/chunks/01ty_next_dist_compiled_react-dom_0m6zc~0._.js (15037:24)
+renderWithHooks
+file:///C:/Users/Sudhanshu%20Jaiswal/OneDrive/Attachments/Desktop/ProfileIQ/.next/dev/static/chunks/01ty_next_dist_compiled_react-dom_0m6zc~0._.js (4620:24)
+updateFunctionComponent
+file:///C:/Users/Sudhanshu%20Jaiswal/OneDrive/Attachments/Desktop/ProfileIQ/.next/dev/static/chunks/01ty_next_dist_compiled_react-dom_0m6zc~0._.js (6081:21)
+beginWork
+file:///C:/Users/Sudhanshu%20Jaiswal/OneDrive/Attachments/Desktop/ProfileIQ/.next/dev/static/chunks/01ty_next_dist_compiled_react-dom_0m6zc~0._.js (6691:24)
+runWithFiberInDEV
+file:///C:/Users/Sudhanshu%20Jaiswal/OneDrive/Attachments/Desktop/ProfileIQ/.next/dev/static/chunks/01ty_next_dist_compiled_react-dom_0m6zc~0._.js (965:74)
+performUnitOfWork
+file:///C:/Users/Sudhanshu%20Jaiswal/OneDrive/Attachments/Desktop/ProfileIQ/.next/dev/static/chunks/01ty_next_dist_compiled_react-dom_0m6zc~0._.js (9555:97)
+workLoopSync
+file:///C:/Users/Sudhanshu%20Jaiswal/OneDrive/Attachments/Desktop/ProfileIQ/.next/dev/static/chunks/01ty_next_dist_compiled_react-dom_0m6zc~0._.js (9449:40)
+renderRootSync
+file:///C:/Users/Sudhanshu%20Jaiswal/OneDrive/Attachments/Desktop/ProfileIQ/.next/dev/static/chunks/01ty_next_dist_compiled_react-dom_0m6zc~0._.js (9433:13)
+performWorkOnRoot
+file:///C:/Users/Sudhanshu%20Jaiswal/OneDrive/Attachments/Desktop/ProfileIQ/.next/dev/static/chunks/01ty_next_dist_compiled_react-dom_0m6zc~0._.js (9098:47)
+performWorkOnRootViaSchedulerTask
+file:///C:/Users/Sudhanshu%20Jaiswal/OneDrive/Attachments/Desktop/ProfileIQ/.next/dev/static/chunks/01ty_next_dist_compiled_react-dom_0m6zc~0._.js (10255:9)
+MessagePort.performWorkUntilDeadline
+file:///C:/Users/Sudhanshu%20Jaiswal/OneDrive/Attachments/Desktop/ProfileIQ/.next/dev/static/chunks/01ty_next_dist_compiled_0vc~qzv._.js (2647:64)
+ClientPageRoot
+file:///C:/Users/Sudhanshu%20Jaiswal/OneDrive/Attachments/Desktop/ProfileIQ/.next/dev/static/chunks/01ty_next_dist_0zsdubv._.js (4461:50)
+1
+2
+This page couldn’t load
+Reload to try again, or go back.
+
+Reload
+Back# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# testing
+/coverage
+
+# next.js
+/.next/
+/out/
+
+# production
+/build
+
+# misc
+.DS_Store
+*.pem
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# env files (can opt-in for committing if needed)
+.env*
+
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
